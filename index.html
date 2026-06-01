@@ -65,17 +65,13 @@
 </div>
 <script>
 (function(){
-  var apiKey='', state='listening';
+  var apiKey='hardcoded', state='listening';
   var CX=130,CY=130,R=95,N=450;
   var particles=[], tick=0, raf, assembleStart;
 
   document.getElementById('nexa-activate').onclick=function(){
     var k=document.getElementById('nexa-key-input').value.trim();
-    if(!k.startsWith('gsk_')){alert('Invalid Grok key');return;}
-    apiKey=k;
-    document.getElementById('nexa-key-section').style.display='none';
-    document.getElementById('nexa-chat-section').style.display='flex';
-    initParticles(); startLoop();
+    document.getElementById('nexa-key-section').style.display='none';document.getElementById('nexa-chat-section').style.display='flex';initParticles();startLoop();
   };
 
   function randS(){
@@ -152,7 +148,7 @@
     addMsg(text,'user'); setStatus('thinking');
     document.getElementById('nexa-text').value='';
     try{
-      var res=await fetch('/api/grok',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,apiKey:apiKey})});
+      var res=await fetch('/api/grok',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
       var data=await res.json();
       setStatus('speaking'); addMsg(data.reply||'Signal lost.','nexa');
       setTimeout(function(){setStatus('listening');},2000);
@@ -303,4 +299,5 @@
     <script src="script.js"></script>
 </body>
 </html>
+
 
